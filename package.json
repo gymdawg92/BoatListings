@@ -1,0 +1,34 @@
+{
+  "name": "boat-listings-scraper",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Multi-source sailboat scraper (3+ staterooms, <$50k, active listings)",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "cloud": "node src/cloud.js",
+    "watch-once": "node src/watcher.js",
+    "watch-loop": "node src/watcher.js --loop",
+    "install-browsers": "playwright install chromium",
+    "service:install": "bash launchd/install.sh",
+    "service:uninstall": "bash launchd/uninstall.sh",
+    "service:status": "launchctl list | grep com.boatlistings.watcher || echo 'not installed'",
+    "matches": "test -f matches.log && tail -n 60 matches.log || echo 'no matches yet — matches.log will appear after the first new listing'",
+    "matches:open": "test -f matches.log && open -t matches.log || echo 'no matches yet'",
+    "fb:login": "node src/tools/fb-login.js",
+    "dashboard": "test -f dashboard.html && open dashboard.html || echo 'no dashboard yet — run `npm run watch-once` first'",
+    "email:test": "node src/tools/email-test.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.91.1",
+    "axios": "^1.7.7",
+    "cheerio": "^1.0.0",
+    "nodemailer": "^8.0.5",
+    "p-limit": "^6.1.0",
+    "playwright": "^1.48.0",
+    "playwright-extra": "^4.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2",
+    "zod": "^4.3.6"
+  }
+}

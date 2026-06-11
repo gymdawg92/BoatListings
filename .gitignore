@@ -1,0 +1,12 @@
+node_modules/
+output/
+state/
+scrape_log.txt
+sailboat_results.json
+sailboat_results.csv
+matches.log
+launchd.out.log
+launchd.err.log
+dashboard.html
+.env
+.DS_Store
